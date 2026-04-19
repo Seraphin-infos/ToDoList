@@ -1,0 +1,764 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+    box-sizing: border-box;
+    text-decoration: none;
+}
+:root {
+    --marron : rgb(189, 87, 28);
+    --bgc-light: rgb(255, 219, 198);
+}
+#inscription,#connection,#ajouter-tache,#cont-modifier {
+    background-color: rgb(220, 220, 255);
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.cont-inscription {
+    background-color: white;
+    width: 450px;
+    height: auto;
+    padding: 3rem 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.418);
+}
+.titre-inscription {
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    color: blue;
+}
+.cont-inscription input, textarea{
+    background-color: #eeeeee;
+    border: 1px solid black;
+    width: 100%;
+    height: 2.5rem;
+    padding-left: 1rem;
+    font-size: 17px;
+    border-radius: 10px;
+}
+textarea {
+    resize: none;
+    height: 7.5rem;
+    padding-top: 1rem;
+}
+.cont-input {
+    margin-top: 1rem;
+    line-height: 1.5rem;
+    width: 80%;
+}
+.btn-inscription {
+    width: 60%;
+    height: 2.5rem;
+    border-radius: 8px;
+    background-color: blue;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* DASHBOARD UTILISATEUR */
+.titre-tache {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    margin: auto;
+    position: relative;
+}
+.header-taches {
+    padding-top: 3rem;
+    background-color: rgb(255, 219, 198);
+}
+.titre-liste {
+    color: var(--marron);
+    margin: auto;
+    /* margin-top: 2rem; */
+    /* position: relative; */
+}
+.logout {
+    position: absolute;
+    right: 0;
+    top: 0px;
+    background-color: red;
+    width: 6rem;
+    height: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 5px;
+    color: white;
+    gap: 0.5rem;
+    transition: all 0.2s linear;
+    i,p{
+        transition: all 0.2s linear;
+    }
+}
+.logout:hover {
+    background-color: rgb(226, 0, 0);
+    p{transform: translateX(-3px)};
+    i{transform: translateX(3px);}
+}
+.btnX {
+    position: absolute;
+    top: 1rem;
+    right: 2rem;
+    padding: 0.7rem;
+    border-radius: 10px;
+    border: none;
+    background-color: black;
+    color: white;
+}
+.cont-recherche {
+    width: 100%;
+    margin: auto;
+    display: flex;
+    justify-content: end;
+    /* gap: 3rem; */
+}
+.lien-ajouter {
+    background-color: var(--marron);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 8rem;
+    height: 2.5rem;
+    color: white;
+    border-radius: 10px;
+    font-size: 18px;
+    border: 1px solid black;
+    transition: all 0.1s linear;
+}
+.lien-ajouter:hover,.rechercher:hover {
+    background-color: rgb(167, 71, 16);
+    color: white;
+}
+.rechercher {
+    background-color: var(--marron);
+    color: white;
+    width: 8rem;
+    height: 2.5rem;
+    border-radius: 0px 10px 10px 0px;
+    border: 1px solid black;
+    border-left: none;
+    cursor: pointer;
+    font-size: 18px;
+    transition: all 0.1s linear;
+}
+.input-recherche {
+    height: 2.5rem;
+    width: 15rem;
+    border-radius: 10px 0 0 10px;
+    border: 1px solid;
+    border-right: none;
+    padding-left: 1rem;
+}
+.cont-recherche form {
+    display: flex;
+    justify-content: center;
+}
+/* ERROR */
+.error {
+    color: rgb(233, 21, 21);
+}
+/* FILTRE */
+.cont-filtre {
+    width: 90%;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.cont-filtre form {
+    display: flex;
+}
+.en-cours-filtre, .tous-filtre, .termnier-filtre{
+    width: 6rem;
+    height: 2.5rem;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+.en-cours-filtre {
+    color: rgb(0, 0, 209);
+    transition: all 0.1s linear;
+    border: 1px solid  rgb(0, 0, 209);
+}
+.en-cours-filtre:hover {
+    background-color: rgb(0, 0, 209);
+    color: white;
+}
+.btn-filtre-en-cours {
+    background-color: rgb(0, 0, 209);
+    color: white;
+    width: 6rem;
+    height: 2.5rem;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.termnier-filtre {
+    color: rgb(0, 151, 0);
+    border: 1px solid rgb(0, 151, 0);
+    transition: all 0.1s linear;
+}
+.termnier-filtre:hover {
+    background-color: rgb(0, 151, 0);
+    color: white;
+}
+.termnier-filtre.active-filtre {
+    background-color: rgb(0, 151, 0);
+    color: white;
+}
+.btn-filtre-terminer {
+    background-color: rgb(0, 151, 0);
+    color: white;
+    width: 6rem;
+    height: 2.5rem;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+.tous-filtre {
+    color: rgb(73, 73, 73);
+    border: 1px solid rgb(73, 73, 73);
+    transition: all 0.1s linear;
+}
+.tous-filtre:hover {
+    background-color: rgb(73, 73, 73);
+    color: white;
+}
+.btn-filtre-tous {
+    background-color: rgb(73, 73, 73);
+    color: white;
+    width: 6rem;
+    height: 2.5rem;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+.filtre {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+.filtre button {
+    border: none;
+    font-size: 16px;
+    box-shadow: 2px 2px 7px rgba(0, 0, 0, 0.212);
+}
+/* PROFIL */
+.img-profil {
+    background-color: var(--marron);
+    /* clip-path: circle(); */
+    width: 4rem;
+    height: 4rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px;
+    color: white;
+    border: 3px solid white;
+    border-radius: 50%;
+}
+/* TACHE */
+#ajouter-tache .cont-inscription {
+    background-color: rgb(188, 238, 186);
+}
+#ajouter-tache .titre-inscription {
+    color: green;
+}
+#ajouter-tache .btn-inscription {
+    background-color: green;
+}
+.ajouter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.ajouter .btn-ajouter {
+    background-color: green;
+    color: white;
+    font-size: 20px;
+    width: 10rem;
+    height: 2.5rem;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+.status {
+    width: 6rem;
+    height: 2.5rem;
+    border-radius: 5px;
+    padding-left: 4px;
+}
+.profil {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    position: absolute;
+    left: 0;
+}
+.actif {
+    background: greenyellow;
+    width: 4rem;
+    height: 1rem;
+    border: 1px solid green;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 0.5rem;
+    font-size: 12px;
+}
+.tous-utilisateur  {
+    margin-top: 2rem;
+    padding-top: 5rem;
+    background-color: #e2e2e2;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* TACHE */
+.cont-taches {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    padding: 3rem 1rem;
+    background-color: white;
+}
+.box-liste {
+    background-color: rgb(241, 241, 241);
+    width: 18rem;
+    min-height: 15rem;
+    border: 1px solid var(--marron);
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.377);
+    transition: all 0.3s linear;
+}
+.box-liste:hover {
+    box-shadow: 2px 2px 15px var(--marron);
+    transform: translateY(-5px);
+}
+.cont-titre-tache {
+    background-color: rgb(255, 219, 198);
+    width: 100%;
+    min-height: 4rem;
+    display: flex;
+    justify-content: center;
+    padding: 0rem 1.5rem;
+    padding-top: 2.5rem;
+    padding-bottom: 0.5rem;
+    color: white;
+    color: black;
+    font-size: 18px;
+    position: relative;
+}
+.box-liste p {
+    padding: 1rem;
+}
+.btn-tache {
+    background-color: white;
+    width: 100%;
+    height: 3rem;
+    position: absolute;
+    bottom: 0;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+.btn-tache i {
+    font-size: 20px;
+    transition: all 0.2s linear;
+}
+.btn-tache a:nth-child(1) {
+    color: blue;
+}
+.btn-tache a:nth-child(2) {
+    color: green;
+}
+.btn-tache a:nth-child(3) {
+    color: red;
+}
+.btn-tache i:hover {
+    transform: scale(1.5);
+    /* scale: 1.5; */
+    /* transform: translateY(-5px); */
+}
+
+.statut-tache {
+    line-height: 0.01;
+    font-size: 15px;
+}
+.date-tache {
+    position: absolute;
+    top: 0px;
+    right: 10px;
+    color: rgba(0, 0, 0, 0.329);
+}
+.stat-en-cours {
+    position: absolute;
+    top: 0;
+    left: 0;
+    font-weight: bold;
+    border-radius: 0 0 20px;
+    background-color: rgb(255, 208, 0);
+}
+.stat-terminer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    font-weight: bold;
+    border-radius: 0 0 20px;
+    background-color: rgb(60, 233, 17);   
+}
+
+/* MODIFIFER TACHE  */
+#cont-modifier .cont-inscription {
+    background-color: rgb(184, 184, 255);
+}
+#cont-modifier .btn-ajouter {
+    background-color: blue;
+}
+.tache-vide{
+    width: 100vw;
+    text-align: center;
+}
+
+/* PARTIE ADMIN */
+/* ASIDE */
+.separation {
+    width: 100vw;
+    display: flex;
+}
+aside {
+    background-color: var(--bgc-light);
+    min-width: 19rem;
+    height: 100vh;
+    padding: 2rem;
+    position: fixed;
+}
+@keyframes slide-droite {
+    0% {
+        transform: translateX(0px);
+    }
+    100% {
+        transform: translateX(-320px);
+    }
+}
+@keyframes slide-gauche {
+    0% {
+        transform: translateX(-320px);
+    }
+    100% {
+        transform: translateX(0px);
+    }
+}
+aside .profil {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+    position: relative;
+}
+aside .actif {
+    margin: auto;
+    margin-top: 0.5rem;
+}
+.cont-btn-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: center;
+}
+.btn-aside {
+    height: 3rem;
+    width: 85%;
+    border-radius: 10px;
+    border: none;
+    background-color:rgb(255, 194, 159);
+    color: var(--marron);
+    font-size: 17px;
+    cursor: pointer;
+    transition: all 0.2s linear;
+    /* font-weight: bold; */
+    border: 1px solid var(--marron);
+}
+.btn-aside:hover {
+    background-color: var(--marron);
+    transform: translateY(-3px);
+    color: white;
+}
+.active-aside {
+    background-color: var(--marron);
+    color: white;
+}
+aside .logout {
+    position: absolute;
+    bottom: 2rem;
+    top: inherit;
+    left:3rem;
+    width: 70%;
+    height: 2.8rem;
+    border-radius: 10px;
+    i{
+        margin-left: 2rem;
+    }
+}
+.cont-liste-tache {
+    position: relative;
+    width: 77.7vw;
+    margin-left: 19rem;
+}
+.humberger {
+    width: 2.5rem;
+    padding: 0.7rem;
+    background-color: black;
+    color: white;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    display: none;
+}
+.cont-liste-tache .titre-liste {
+    text-align: center;
+}
+/* TABLE USERS */
+table {
+    border: 2px solid black;
+    margin: auto;
+    width: 100%;
+}
+th,td {
+    border: 1px solid black;
+    padding: 0.5rem 1rem;
+}
+th {
+    background-color: var(--marron);
+}
+td {
+    background-color: var(--bgc-light);
+}
+.btn-action-listS {
+    background-color: red;
+    border-radius: 5px;
+    color: white;
+    padding: 0.3rem;
+    margin: 0 0.5rem;
+}
+.btn-action-listV {
+     background-color: rgb(73, 73, 73);
+    border-radius: 5px;
+    color: white;
+    padding: 0.3rem;
+    margin: 0 0.5rem;
+}
+.container-utilisateurs {
+    display: none;
+}
+.masquer {
+    transform: translateX(-350px);
+}
+.afficher {
+    transform: translateX(0);
+}
+
+/* RESPONSIVE DEDIGN */
+
+/* DESKTOP */
+@media (min-width: 1024px) {
+    .btnX {
+        display: none;
+    }
+    .cont-filtre {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+    }
+    .filtre {
+        grid-row: 2;
+        grid-column: span 2;
+        justify-content: center;
+    }
+    td a {
+        display: block;
+        width: 7rem;
+    }
+}
+
+/* LAPTOP */
+@media (max-width: 1023px) {
+    .cont-filtre {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+    }
+    .filtre {
+        grid-column: span 2;
+        grid-row: 2;
+        justify-content: center;
+    }
+    .header-taches {
+        padding-top: 2rem;
+    }
+    
+    aside {
+       transform: translateX(0px);
+    }
+    .btnX {
+        display: none;
+    }
+    .cont-liste-tache {
+        width: 70vw;
+    }
+
+    .input-recherche {
+        width: 8rem;
+        height: 2.1rem;
+    }
+    .rechercher {
+        height: 2.1rem;
+        font-size: 17px;
+    }
+    .lien-ajouter {
+        height: 2.1rem;
+        width: 7rem;
+        font-size: 17px;
+    }
+    .filtre a {
+        height: 2.1rem;
+        width: 6rem;
+        font-size: 16px;
+    }
+    th,td {
+        padding: 0;
+        height: auto;
+    }
+    td a {
+        display: block;
+        width: 7rem;
+        text-align: center;
+    }
+    .th {
+        display: none;
+    }
+}
+
+/* TABLETTE */
+@media (max-width: 768px) {
+    .cont-filtre {
+        grid-template-columns: 1fr;
+    }
+    
+    .profil {
+        top: 3.5rem;
+    }
+    .profil-admin {
+        top: 0rem;
+    }
+    .logout {
+        top: 4.5rem  ;
+    }
+    .cont-filtre {
+        margin-top: 60px;
+    }
+    .input-recherche {
+        width: 10rem;
+        height: 2.4rem;
+    }
+    .rechercher {
+        height: 2.4rem;
+        width: 6rem;
+        font-size: 16px;
+    }
+    .lien-ajouter {
+        height: 2.4rem;
+        font-size: 17px;
+    }
+    .filtre a {
+        height: 2.4rem;
+        font-size: 15px;
+    }
+    .box-liste {
+        width: 15rem;
+        min-height: 14rem;
+    }
+    .date-tache {
+        font-size: 12px;
+        right: -2px;
+    }
+    .cont-inscription {
+        width: 350px;
+        padding: 2rem 0;
+    }
+    aside {
+        transform: translateX(-350px);
+    }
+    .cont-liste-tache {
+        margin-left: 0px;
+        width: 100vw;
+    }
+    .humberger {
+        display: flex;
+    }
+    .cont-filtre-admin {
+        margin-top: 0px;
+    }
+    .titre-liste-admin {
+        margin-top: 2rem;
+    }
+    .btnX {
+        display: block;
+    }
+    td a {
+        display: block;
+        width: 7rem;
+    }
+    .th {
+        display: none;
+    }
+}
+
+
+
+/* MOBILE */
+@media (max-width: 480px) {
+    .cont-filtre {
+        grid-template-columns: 1fr;
+    }
+    .filtre {
+        grid-column: span 1;
+        grid-row: 2;
+        justify-content: center;
+    }
+    .cont-inscription {
+        width: 350px;
+    }
+    aside {
+        min-width: 16rem;
+        transform: translateX(-350px);
+    }
+}
